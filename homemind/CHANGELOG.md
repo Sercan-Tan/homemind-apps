@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.3
+
+### Fixes and Improvements
+- **Centralized maintenance & startup lifecycle**: Added `MaintenanceLifecycleService` to suppress misleading outage notifications and false failures during planned restarts, upgrades, and bounded startup grace periods while preserving genuine failure reporting and historical diagnostic logs.
+- **Queue worker `[BOOT]` log & startup Telegram polling reconciliation**: Fixed `QueueWorkerHealthChecker` to evaluate runtime errors only after the latest `[BOOT]` marker, and added `ServiceManager::reconcileConfiguredServices()` so enabled Telegram bots automatically start `telegram-poller` after container restarts or upgrades.
+- **Planned restart & health descriptions**: Prevented `SIGTERM`/`SIGINT` planned stops from recording Home Assistant connection error events and aligned service health descriptions with actual runtime behavior.
+- **Microphone availability & secure context dialog**: Added secure-context (`HTTPS` / `localhost` / Ingress), permission, and audio hardware detection when clicking the chat microphone button, presenting a localized guidance dialog with Telegram voice messaging as an alternative on insecure HTTP connections.
+- **Contextual memory deletion**: Added `memory_delete` intent routing (`MemoryIntentRouter::handleMemoryDeletion()`) to resolve recently saved or discussed memories, request clarification when ambiguous, enforce user isolation, invalidate caches, and confirm only after verified deletion.
+- **Redesigned Devices & Areas hierarchy & localized domains**: Separated **Areas**, **Devices**, **Entities**, and **Roles & Aliases** tabs, grouped entities under their parent Home Assistant devices while preserving standalone and logical devices, added inline role/alias/notes editing in device details, and replaced raw domain keys with localized labels while keeping technical keys as secondary muted text.
+
 ## 0.1.2
 
 ### Fixes and Improvements
