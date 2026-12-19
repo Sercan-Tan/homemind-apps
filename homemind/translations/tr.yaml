@@ -1,0 +1,25 @@
+---
+configuration:
+  log_level:
+    name: Günlük seviyesi
+    description: Home Assistant günlüğünde ve uygulama kayıtlarında gösterilecek ayrıntı düzeyi.
+  initial_admin_name:
+    name: İlk yönetici adı
+    description: İlk kurulumda oluşturulacak yönetici hesabının görünen adı.
+  initial_admin_email:
+    name: İlk yönetici e-postası
+    description: HomeMind girişinde kullanılacak e-posta adresi. Yalnızca ilk kurulumda kullanılır.
+  initial_admin_password:
+    name: İlk yönetici parolası (isteğe bağlı)
+    description: Boş bırakırsanız güvenli rastgele bir parola üretilir ve yalnızca bir kez App günlüğünde gösterilir. Parolayı girişten sonra Ayarlar > Güvenlik bölümünden değiştirin.
+  admin_password_reset_code:
+    name: Yönetici parolası sıfırlama kodu
+    description: Yönetici parolasını unuttuysanız bu alana daha önce kullanmadığınız herhangi bir değer yazıp App'i yeniden başlatın. Yeni parola App günlüğünde bir kez gösterilir.
+  use_supervisor_home_assistant:
+    name: Home Assistant bağlantısını otomatik kur
+    description: Açıkken Supervisor tarafından sağlanan güvenli erişim kullanılır; uzun ömürlü erişim anahtarı gerekmez. Kapalıysa bağlantıyı Entegrasyonlar bölümünden elle kurarsınız.
+  direct_access:
+    name: Doğrudan erişimi etkinleştir
+    description: Mobil uygulama ve harici istemciler için 8100 numaralı portta HomeMind'i yayınlar. Ayrıca Ağ bölümünden portu eşlemeniz gerekir. İnternete açmadan önce HTTPS ters vekil kullanın.
+network:
+  8100/tcp: Doğrudan erişim portu (mobil uygulama / harici istemciler)

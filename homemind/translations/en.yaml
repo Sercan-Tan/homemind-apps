@@ -1,0 +1,25 @@
+---
+configuration:
+  log_level:
+    name: Log level
+    description: Verbosity of the Home Assistant log and the application log.
+  initial_admin_name:
+    name: Initial administrator name
+    description: Display name of the administrator account created on first start.
+  initial_admin_email:
+    name: Initial administrator e-mail
+    description: E-mail used to sign in to HomeMind. Only used on first start.
+  initial_admin_password:
+    name: Initial administrator password (optional)
+    description: If empty, a strong random password is generated and shown once in the App log. Change it under Settings > Security after signing in.
+  admin_password_reset_code:
+    name: Administrator password reset code
+    description: If you lost the administrator password, enter any value you have not used before and restart the App. The new password is shown once in the App log.
+  use_supervisor_home_assistant:
+    name: Connect to Home Assistant automatically
+    description: Uses the credentials provided by the Supervisor; no long-lived access token needed. If disabled, configure the connection manually under Integrations.
+  direct_access:
+    name: Enable direct access
+    description: Publishes HomeMind on port 8100 for mobile apps and external clients. You also have to map the port under Network. Use an HTTPS reverse proxy before exposing it to the internet.
+network:
+  8100/tcp: Direct access port (mobile app / external clients)

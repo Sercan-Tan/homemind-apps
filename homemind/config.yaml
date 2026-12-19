@@ -1,0 +1,62 @@
+name: HomeMind
+version: "0.1.0"
+slug: homemind
+description: Akıllı evinizi doğal dille yöneten, Home Assistant ile bütünleşik yapay zekâ asistanı
+url: https://github.com/Sercan-Tan/homemind-apps
+arch:
+  - aarch64
+  - amd64
+# Container image built by CI and pulled by the Supervisor (no source code is shipped to the device).
+image: ghcr.io/sercan-tan/{arch}-addon-homemind
+stage: experimental
+startup: services
+boot: auto
+# s6-overlay from the Home Assistant base image is PID 1; do not inject tini.
+init: false
+
+# Home Assistant sidebar entry (Ingress). HomeMind keeps its own login and role model.
+ingress: true
+ingress_port: 8099
+ingress_stream: true
+panel_icon: mdi:home-heart
+panel_title: HomeMind
+panel_admin: false
+
+# Optional direct access (mobile apps / external clients). Disabled by default:
+# the port is only reachable when the user maps it under Network.
+ports:
+  8100/tcp: null
+ports_description:
+  8100/tcp: Doğrudan erişim (mobil uygulama / harici istemciler). Yalnızca HTTPS ters vekil arkasında açın.
+
+# Least privilege: Core API proxy + Supervisor token only. No host network, no privileged mode,
+# no hassio_api, no extra devices and no mapped host folders.
+homeassistant_api: true
+
+# MariaDB's datadir is in /data; a cold backup stops the App so the database is consistent.
+backup: cold
+backup_exclude:
+  - "/data/homemind/storage/logs/**"
+  - "/data/homemind/storage/framework/cache/**"
+  - "/data/homemind/storage/framework/views/**"
+  - "/data/homemind/storage/framework/sessions/**"
+  - "/data/homemind/tmp/**"
+
+watchdog: "http://[HOST]:[PORT:8099]/up"
+
+options:
+  log_level: info
+  initial_admin_name: HomeMind Yöneticisi
+  initial_admin_email: admin@homemind.local
+  initial_admin_password: ""
+  admin_password_reset_code: ""
+  use_supervisor_home_assistant: true
+  direct_access: false
+schema:
+  log_level: list(debug|info|warning|error)
+  initial_admin_name: str
+  initial_admin_email: email
+  initial_admin_password: password?
+  admin_password_reset_code: str?
+  use_supervisor_home_assistant: bool
+  direct_access: bool
