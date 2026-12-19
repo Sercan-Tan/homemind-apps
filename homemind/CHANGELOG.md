@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2
+
+### Fixes and Improvements
+- **Automatic Telegram polling lifecycle**: Saving, enabling, disabling, or updating Telegram webhook settings now automatically starts or stops the `telegram-poller` background service without manual intervention.
+- **Punctuation-invariant smart home queries**: Trailing punctuation (`.`, `?`, `!`, etc.) is stripped before query routing and execution so identical smart home queries produce consistent results.
+- **Strict unverified control claim prevention**: Both streamed and non-streamed responses buffer unverified output whenever device control tools are active, completely blocking false success claims when control fails, partially fails, or no control tool was invoked.
+- **Real-time Telegram inbound message sync**: Inbound Telegram text and voice user messages now broadcast via `ChatMessageCreated` with channel and attachment metadata so they appear in the web conversation without refreshing.
+- **Language-agnostic STT preference handling**: Speech settings now default `auto_detect_language` to `false` so the user's configured preferred language is passed directly to the STT provider without restricting other languages or non-Latin scripts when auto-detection is enabled.
+- **Timezone-aware service logs and boot markers**: Background service commands and container boot scripts emit ISO-8601 timezone-aware timestamps and `[BOOT]` separators across restarts and version upgrades.
+
 ## 0.1.1
 
 ### Fixes and Improvements
