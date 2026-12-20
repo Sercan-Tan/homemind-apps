@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4
+
+### Fixes and Improvements
+- **NVIDIA NIM & AI provider reliability**: Updated the default NVIDIA NIM model to `nvidia/nemotron-3.5-lightning-30b-a3b`, improved HTTP `504`/`503` timeout and connection error classification, propagated per-model streaming timeouts, separated API connectivity from model inference health, and cleared stale model errors on successful inference tests.
+- **Unified capability-aware reasoning policy**: Added `AiReasoningPolicy` (`auto`, `off`, `low`, `medium`, `high`) across Gemini, NVIDIA Nemotron, Groq, OpenRouter, OpenAI, xAI, Anthropic, and Ollama; disabled reasoning for internal intent/memory/task extraction calls, applied a 12s classification timeout, eliminated redundant `semantic_intent` calls, and reduced disconnected Home Assistant query latency.
+- **Redesigned AI Providers UI & official model naming**: Switched to full-width vertical provider sections with hairline model rows, centered connection/model detail/edit dialogs, contextual action menus, clickable provider/model areas, and official API/catalog model display names without synthetic formatting.
+- **Conversation stability, memory & UI polish**: Fixed contextual area-switching smart home queries, normative preference recall, canonical memory normalization/repair migrations, scheduled task capability checks, standardized `KpiStrip`/`KpiCard` stats, and chat offline status badges.
+
 ## 0.1.3
 
 ### Fixes and Improvements
