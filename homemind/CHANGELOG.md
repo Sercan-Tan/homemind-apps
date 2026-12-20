@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5
+
+### Features and Improvements
+- **External Knowledge Engine (Weather, Currency, Recipes, Web Search)**: Added provider-independent `ExternalKnowledgeOrchestrator` with Open-Meteo current/forecast/historical weather, Frankfurter deterministic currency conversion & historical rates, AI-first & TheMealDB recipe generation, and SearXNG / native AI web search (`Auto`, `HomeMind Search`, `AI Provider Search`) with SSRF & prompt-injection protections.
+- **Unified Web Search Strategy & Presentation**: Added dedicated Web Search settings tab with drag-and-drop provider/model prioritization, optional AI evaluation with separate evaluation model selection, zero-AI deterministic source cards when evaluation is disabled, single coherent AI-evaluated answers with hostname-only source badges across Web & Telegram, and context-aware freshness labels (`Güncel Bilgi`, `En Güncel Sürüm Doğrulandı`, `Güncellik Sınırlı`, `Tarih Doğrulanamadı`).
+- **Centralized Monthly AI Spending Limits & Accounting**: Audited and hardened all AI execution paths (`ChatController`, `UnifiedMessagePipeline`, `SemanticLlmClient`, `NativeAiWebSearchService`) with `Cache::lock` concurrent budget reservations, fail-closed limit enforcement, and unified telemetry cost tracking.
+- **External Services Health & UI Refinements**: Added dynamic External Services Health monitoring under System & Services, separated integration credentials into Integrations, and refined Devices & Areas (`Unavailable` tab, multi-entity display, `Alarm` role) and Tasks/Events tab navigation.
+
 ## 0.1.4
 
 ### Fixes and Improvements
