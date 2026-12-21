@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7
+
+### Fixes and Improvements
+- **Home Assistant `hidden_by` visibility sync & human-friendly state labels**: Automatically hide entities in HomeMind when marked `hidden_by` in Home Assistant and auto-restore them when unhidden unless a manual HomeMind visibility preference (`entity_visibility`) exists; consistently format raw HA states (`on`, `off`, `unavailable`, `unknown`) into localized human-readable labels across smart home queries, device summaries, and task responses.
+- **Word-boundary area deduplication in entity display names**: Updated `EntityDisplayNameResolver` to match area names at word boundaries anywhere within the entity name (e.g. `Akıllı Perde - Çocuk Odası`, `Clean Oturma Odası`) instead of only at the start, eliminating embedded area name duplication across all 730 live entities.
+
 ## 0.1.6
 
 ### Fixes and Improvements
