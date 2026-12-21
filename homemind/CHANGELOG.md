@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.6
+
+### Fixes and Improvements
+- **Entity visibility management & grouped lighting source-of-truth**: Added HomeMind-level entity hiding (`PATCH /home-profile/entities/visibility`) with sync-persistent `entity_visibility` records, a `Hidden` tab for one-click restoration, exclusion from smart home queries/summaries/aggregations without disabling entities in Home Assistant, and verified grouped/template light handling when child switches are hidden.
+- **Standardized entity display naming & independent entity aliases**: Added `EntityDisplayNameResolver` to consistently format user-facing entity names as `Area + Friendly Name` with boundary overlap and consecutive duplicate cleanup across chat, tasks, events, and devices; introduced entity-level aliases (`POST/DELETE /home-profile/entities/aliases`) isolated from physical device aliases with conflict detection and instant UI updates.
+- **Persistent revocable sessions & Home Assistant Ingress fixes**: Increased default session lifetime to 30 days (`43200` minutes), added encrypted rotating `homemind_persistent` cookies with server-side revocation on logout/password reset/deactivation, and fixed `TrustProxies` and `ResolveIngressPath` post-login/Inertia redirects under cached config and Ingress proxies.
+- **Contextual task editing, personal day boundary & smart home query fixes**: Added configurable `day_boundary` (default `04:00`) for midnight-spanning relative dates (`bugün`/`yarın`/`öbür gün`), improved contextual task device/schedule corrections with human-friendly task action controls, and fixed Turkish possessive area temperature queries, contextual follow-ups, and home average temperature matching.
+
 ## 0.1.5
 
 ### Features and Improvements
