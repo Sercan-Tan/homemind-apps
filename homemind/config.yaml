@@ -1,5 +1,5 @@
 name: HomeMind
-version: "1.0.0"
+version: "1.0.1"
 slug: homemind
 description: Akıllı evinizi doğal dille yöneten, Home Assistant ile bütünleşik yapay zekâ asistanı
 url: https://github.com/Sercan-Tan/homemind-apps
@@ -40,6 +40,8 @@ backup_exclude:
   - "/data/homemind/storage/framework/cache/**"
   - "/data/homemind/storage/framework/views/**"
   - "/data/homemind/storage/framework/sessions/**"
+  - "/data/homemind/storage/app/pids/**"
+  - "/data/homemind/storage/app/locks/**"
   - "/data/homemind/tmp/**"
 
 watchdog: "http://[HOST]:[PORT:8099]/up"

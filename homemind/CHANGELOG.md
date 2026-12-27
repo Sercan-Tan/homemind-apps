@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1
+
+### Fixes and Improvements
+- **Multilingual localization (Turkish & English):** Added comprehensive UI, flash, validation, and console localization with `preferred_locale` support across application settings, components, controllers, services, and commands, including English weather follow-up detection (`WeatherQueryService`).
+- **SD-card durability & database write-load optimizations:** Throttled `home_assistant_connections.last_event_at` updates (default 45s), omitted unchanged `attributes` JSON rewrites and pure timestamp-only updates on `ha_entities`, coalesced diagnostic/config attribute jitter (default 60s), eliminated duplicate `managed_services` watchdog polling, and bounded steady-state service status refreshes (default 300s).
+- **Log rotation & tmpfs heartbeats:** Switched default Home Assistant app logging to `daily` (14-day retention), capped Supervisor log backups (`backups=2`), and moved scheduler/watchdog heartbeat files to `/run/homemind` (tmpfs).
+- **Bounded operational data retention:** Added daily chunked `homemind:data-prune` cleanup (`ha_action_logs` 180d; `task_executions`, `task_notifications`, `service_events`, `channel_deliveries` 90d) that preserves pending, active, unresolved, and unread records while leaving `messages`/`conversations` untouched by default.
+- **Backup & recovery hardening:** Made first-install `.env` creation atomic, added non-destructive `APP_KEY` validation (fail-fast without auto-regeneration on existing installations), added read-only `redis-check-aof` preflight on startup, and excluded regenerable `storage/app/pids/**` and `storage/app/locks/**` from cold backups.
+- **Reliability fixes:** Fixed missing `HomeAssistantControlService` import in `ManageScheduledTasksTool` affecting conditional temperature alerts and multi-intent plans, and added `docs/STORAGE_DURABILITY.md` backup/restore documentation.
+
 ## 1.0.0
 
 ### Highlights
