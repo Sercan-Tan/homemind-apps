@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0
+
+### Highlights
+- **Cognitive pipeline & unified capability architecture:** Promoted the cognitive pipeline (`HOMEMIND_COGNITIVE_PIPELINE_PRIMARY=true`) to the primary production execution path with unified Web/Telegram pre-AI handling (`ConversationTurnEngine`), multi-intent planning (`MultiIntentPlanOrchestrator`), and 10 standardized capability tools covering device control, discovery, history, cohort comparisons, events, anomalies/correlations, scheduled tasks, memory, external knowledge, and grounded web search.
+- **Temporal analytics, baselines & anomaly detection:** Added `HaStateEvent` state-transition archiving with scheduled pruning, 15-minute `BaselineComputationJob` baseline updates, `CrossEntityCorrelationService`, time-bucket aggregation, energy (`kWh`) vs. power (`W`) metric separation, and `StaleSensorDetector` end-to-end freshness awareness.
+- **Topology-aware resolution & performance:** Introduced `HomeTopologyGraph` with inverted token indexing, `EntityReferenceResolver`, and live state hydration in `FourLayerContextAssembler`, reducing Tier-0 query latency and SQL overhead while keeping device mutations strictly gated by `ServiceSecurityPolicy` and `EpistemicVerificationGate`.
+- **Reliability, memory & task hardening:** Improved multi-provider planner compatibility and `invalid_schema` failover, Gemini dynamic argument handling, conditional task normalization (`CompositeConditionEvaluator` with `AND`/`OR` and `for_minutes`), safe memory preference/deletion flows, multi-device clarification context preservation, and `binary_sensor` trigger counting.
+- **Home Assistant first-run documentation:** Added a structured English `DOCS.md` information page covering capabilities, example commands, setup options, Home Assistant and AI provider configuration, privacy/data processing, and a getting-started guide.
+- **General availability (`stage: stable`):** Marked the Home Assistant App as `stable` for `aarch64` and `amd64`.
+
 ## 0.1.7
 
 ### Fixes and Improvements

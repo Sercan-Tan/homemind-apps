@@ -1,5 +1,5 @@
 name: HomeMind
-version: "0.1.7"
+version: "1.0.0"
 slug: homemind
 description: Akıllı evinizi doğal dille yöneten, Home Assistant ile bütünleşik yapay zekâ asistanı
 url: https://github.com/Sercan-Tan/homemind-apps
@@ -8,7 +8,7 @@ arch:
   - amd64
 # Container image built by CI and pulled by the Supervisor (no source code is shipped to the device).
 image: ghcr.io/sercan-tan/{arch}-addon-homemind
-stage: experimental
+stage: stable
 startup: services
 boot: auto
 # s6-overlay from the Home Assistant base image is PID 1; do not inject tini.
