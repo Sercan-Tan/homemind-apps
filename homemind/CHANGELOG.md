@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+### Hotfix
+- **Missing Laravel language dictionaries in Docker image:** Added `COPY lang ./lang` and a build-time dictionary verification check (`ui.php`, `homemind.php`, `flash.php` for both `tr` and `en`) to the Home Assistant app `Dockerfile`, resolving raw translation keys displayed in the UI (`settings.title`, `nav.group_assistant`, etc.) and restoring backend flash/validation/console translations in `v1.0.1` production images.
+- **Defensive Inertia translation sharing:** Updated `HandleInertiaRequests` to guarantee `uiTranslations` always resolves to a nested array (with `app.fallback_locale` fallback) and never sends a raw `'ui'` string to the frontend.
+
 ## 1.0.1
 
 ### Fixes and Improvements
