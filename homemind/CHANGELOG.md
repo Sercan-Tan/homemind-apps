@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+### Highlights
+- **Home topology & entity resolution:** Expanded `HomeTopologyGraph` and `EntityReferenceResolver` for more accurate area/device/entity matching across natural-language references and follow-up turns, alongside stronger `HomeProfileQueryService` and `TextNormalizer` handling.
+- **Epistemic verification & evidence freshness:** Strengthened `EpistemicVerificationGate`, `EvidenceEnvelope`, and `StaleSensorDetector` to better verify tool-backed claims, detect stale sensor readings, and guard control actions against unverified state.
+- **Safe multi-step planning & orchestration:** Enhanced `MultiIntentPlanOrchestrator`, `PlanStepExecutor`, `PlanStep`, and `UnifiedConversationOrchestrator` with safer multi-step execution, improved failover handling in `AiFailoverManager` / `SemanticLlmClient`, and stricter idempotency/action logging in `HaActionLog`.
+- **Context & durable memory continuity:** Added `ExtractDurablePreferenceJob` and refined `ConversationStateFrameBuilder`, `FourLayerContextAssembler`, `WorkingSetAssembler`, `CompactConversationSummaryJob`, `MemoryLifecycleService`, and `MemoryRetrievalService` for cleaner cross-turn context and preference retention.
+- **Analytics & capability tool improvements:** Updated `CohortAnalyticsService`, `CompareAndRankMetricsTool`, `AnalyzeEntityHistoryTool`, `DiscoverHomeCapabilitiesTool`, `QueryHomeEventsTool`, and `CompositeConditionEvaluator` for more reliable comparisons, discovery, event querying, and composite condition evaluation.
+
 ## 1.1.0
 
 ### Highlights
