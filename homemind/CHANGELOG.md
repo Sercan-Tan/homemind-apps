@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+### Highlights
+- **Safe incremental AI streaming (Web SSE):** Routed eligible general conversation and verified read-only synthesis responses through `AiChatGateway::streamChat()` with real-time SSE emission, proper output-buffer flushing, Apache/FastCGI chunk padding, provider failover, cancellation, and single-write final persistence while keeping mutations, refusals, unverified responses, and Telegram buffered.
+- **Smart-home analytics & energy accuracy:** Fixed multi-area temperature comparisons so every explicitly requested area is preserved without substituting unrelated rooms; distinguished daily consumption meters, lifetime cumulative counters, and subordinate devices to prevent overcounting and undercounting; separated live household power (`W`) from subordinate readings and historical stats; excluded monthly/yearly counters from daily comparisons; added historical lighting on-duration with group deduplication; and fixed December 31 / month-boundary budget calculations.
+- **Device discovery, availability & camera classification:** Distinguished physical device availability from optional/diagnostic/config entities using authoritative metadata; separated camera availability from stream activity and excluded non-camera navigation maps (e.g., robot floor maps); excluded personal mobile/tablet devices and software integrations from ordinary unavailable-device summaries while keeping unassigned physical devices grouped cleanly; and unified global and area-scoped discovery filtering.
+- **Authoritative control, boiler status & idempotency:** Added state pre-checks so already-in-target-state commands (e.g., closing already-closed curtains) skip unnecessary service calls while supporting mixed-state partial control and post-command verification; resolved boiler operation status from its authoritative `switch` actuator rather than thermostat HVAC mode; localized Home Assistant service names (`turn_on`, `turn_off`, `open_cover`, etc.) into natural Turkish/English action descriptions; and fixed standalone state filters (`on`/`off`/`unavailable`/`unknown`) and broad home-overview routing.
+- **Analytical follow-up context & entity naming:** Preserved ranked items, remaining items, unique excluded entities, and exclusion reasons across follow-up turns in `ConversationStateFrame` for both Web and Telegram; deduplicated excluded entities consistently with `excluded_count`; and ensured ordinary Turkish/English responses use canonical device/area display names instead of raw `entity_id` values.
+- **Home overview evidence integrity:** Clearly separated entity availability counts from physical device availability, distinguished household power from subordinate readings, and only reported anomaly analysis when actually executed with evidence.
+- **UI & UX improvements:** Replaced manual Edit Model inputs with the searchable model selector (and fixed its viewport/modal dropdown positioning); introduced a compact, icon-backed, keyboard-accessible `ModelCapabilitySelector` component in both Add Model and Edit Model modals; localized timestamps in Integration Usage & Health failover history and Device History using configured timezone/date/time settings; and fixed sidebar active-state matching between Devices & Areas and Device History.
+
 ## 1.0.2
 
 ### Hotfix
